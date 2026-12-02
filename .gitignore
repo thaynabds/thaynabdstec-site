@@ -1,0 +1,17 @@
+# Lista de permissão: tudo fica fora do repositório, menos o que está liberado abaixo.
+# Fora de propósito: site/ (gerado), pacotes, builds de outros projetos (planner-dist, *-server),
+# configuração e instaladores do servidor (servidor/), ledgers locais e caches.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/gerar.py
+!/dados.py
+!/idiomas.py
+!/secoes.py
+!/projetos_extra.py
+!/espelhar.sh
+!/verificar.mjs
+!/verificar-demos.mjs
+!/assets/
+__pycache__/
