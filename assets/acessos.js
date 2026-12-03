@@ -1,30 +1,35 @@
-// Acessos de demonstração: abre e fecha o painel do canto e copia usuário e senha com um toque.
+// Acessos de demonstração: cada demonstração abre o próprio pop-up no canto, ao clicar nela no card.
 (function () {
-  var base = document.getElementById("acessos");
-  if (!base) return;
-  var abrir = base.querySelector(".acessos-abrir");
-  var painel = document.getElementById("acessos-painel");
-  var fechar = base.querySelector(".acessos-fechar");
-  function alternar(mostrar) {
-    painel.hidden = !mostrar;
-    abrir.setAttribute("aria-expanded", mostrar ? "true" : "false");
-    if (mostrar) { fechar.focus(); }
+  var disparos = document.querySelectorAll(".acessos-disparo");
+  if (!disparos.length) return;
+  function fecharTodos() {
+    document.querySelectorAll(".acessos-painel").forEach(function (p) { p.hidden = true; });
+    disparos.forEach(function (d) { d.setAttribute("aria-expanded", "false"); });
   }
-  abrir.addEventListener("click", function () { alternar(painel.hidden); });
-  fechar.addEventListener("click", function () { alternar(false); abrir.focus(); });
-  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !painel.hidden) { alternar(false); abrir.focus(); } });
-  base.addEventListener("click", function (ev) {
-    var botao = ev.target.closest("[data-copiar]");
-    if (!botao) return;
-    var texto = botao.getAttribute("data-copiar");
-    var feito = function () { botao.textContent = botao.getAttribute("data-feito") || "OK"; setTimeout(function () { botao.textContent = botao.getAttribute("data-rotulo"); }, 1500); };
+  function abrir(disparo) {
+    var painel = document.getElementById(disparo.getAttribute("data-alvo"));
+    if (!painel) return;
+    var estava = !painel.hidden;
+    fecharTodos();
+    if (estava) return;
+    painel.hidden = false;
+    disparo.setAttribute("aria-expanded", "true");
+    var fechar = painel.querySelector(".acessos-fechar");
+    if (fechar) fechar.focus();
+  }
+  disparos.forEach(function (d) { d.addEventListener("click", function () { abrir(d); }); });
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest(".acessos-fechar")) { fecharTodos(); }
+    var copiar = ev.target.closest("[data-copiar]");
+    if (!copiar) return;
+    var texto = copiar.getAttribute("data-copiar");
+    var feito = function () { copiar.textContent = copiar.getAttribute("data-feito") || "OK"; setTimeout(function () { copiar.textContent = copiar.getAttribute("data-rotulo"); }, 1500); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(texto).then(feito, function () {});
     } else {
-      var campo = botao.parentElement.querySelector("input"); campo.select(); document.execCommand("copy"); feito();
+      var campo = copiar.parentElement.querySelector("input"); campo.select(); document.execCommand("copy"); feito();
     }
   });
-  base.querySelectorAll("input[readonly]").forEach(function (campo) {
-    campo.addEventListener("focus", function () { campo.select(); });
-  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fecharTodos(); });
+  document.querySelectorAll(".acessos-painel input[readonly]").forEach(function (c) { c.addEventListener("focus", function () { c.select(); }); });
 })();

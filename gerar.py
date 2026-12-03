@@ -318,35 +318,48 @@ ALT_BANNER = {
 }
 
 
-def acessos_demo(code):
-    """Botão e painel no canto com usuário e senha de demonstração, para copiar e colar no login da demonstração."""
+def _acessos_idx():
+    from demo_acessos import DEMO_ACESSOS
+    return {d["link"]: (i, d) for i, d in enumerate(DEMO_ACESSOS)}
+
+
+def botao_ou_link(code, url, rotulo):
+    """Demonstração com login abre o pop-up dela; as demais continuam como link."""
+    achado = _acessos_idx().get(url)
+    if not achado:
+        return link(url, rotulo, "botao pequeno")
+    idx, _ = achado
+    return f'<button type="button" class="botao pequeno acessos-disparo" aria-controls="acessos-{idx}-{code}" aria-expanded="false" data-alvo="acessos-{idx}-{code}">{e(rotulo)}</button>'
+
+
+def popups_demo(code):
+    """Um pop-up por demonstração com login: fica escondido e só aparece quando a pessoa clica nela no card."""
     from demo_acessos import DEMO_ACESSOS
     if not DEMO_ACESSOS:
         return ""
     lang = "pt" if code == "pt" else "en"
     t = {
-        "pt": {"titulo": "Acessos de demonstração", "abrir": "Abrir a demonstração", "copiar": "Copiar", "feito": "Copiado", "fechar": "Fechar", "usuario": "Usuário", "senha": "Senha"},
-        "en": {"titulo": "Demo logins", "abrir": "Open the demo", "copiar": "Copy", "feito": "Copied", "fechar": "Close", "usuario": "User", "senha": "Password"},
+        "pt": {"abrir": "Abrir a demonstração", "copiar": "Copiar", "feito": "Copiado", "fechar": "Fechar", "usuario": "Usuário", "senha": "Senha", "acesso": "Acesso à demonstração"},
+        "en": {"abrir": "Open the demo", "copiar": "Copy", "feito": "Copied", "fechar": "Close", "usuario": "User", "senha": "Password", "acesso": "Demo login"},
     }[lang]
-    blocos = []
-    for d in DEMO_ACESSOS:
-        blocos.append(f'<h3 class="acessos-projeto">{e(d["projeto"][lang])}</h3>')
-        blocos.append(f'<a class="acessos-ir" href="{e(d["link"])}" target="_blank" rel="noopener">{e(t["abrir"])} ↗</a>')
+    saida = ['<link rel="stylesheet" href="/assets/acessos.css">']
+    for i, d in enumerate(DEMO_ACESSOS):
+        nome = d["projeto"][lang]
+        corpo = [f'<a class="acessos-ir" href="{e(d["link"])}" target="_blank" rel="noopener">{e(t["abrir"])} ↗</a>']
         for pn in d["paineis"]:
-            blocos.append(f'<p class="acessos-painel-nome">{e(pn["nome"][lang])}</p>')
+            corpo.append(f'<p class="acessos-painel-nome">{e(pn["nome"][lang])}</p>')
             for rotulo, valor in ((t["usuario"], pn["usuario"]), (t["senha"], pn["senha"])):
-                blocos.append(
+                corpo.append(
                     f'<div class="acessos-campo"><input readonly aria-label="{e(rotulo)}" value="{e(valor)}">'
                     f'<button type="button" class="acessos-copiar" data-rotulo="{e(t["copiar"])}" data-feito="{e(t["feito"])}" '
                     f'data-copiar="{e(valor)}">{e(t["copiar"])}</button></div>')
-    return (
-        '<link rel="stylesheet" href="/assets/acessos.css">'
-        f'<div class="acessos" id="acessos"><button type="button" class="acessos-abrir" aria-expanded="false" aria-controls="acessos-painel">🔑 {e(t["titulo"])}</button>'
-        f'<section id="acessos-painel" class="acessos-painel" hidden aria-label="{e(t["titulo"])}">'
-        f'<div class="acessos-cab"><strong>{e(t["titulo"])}</strong><button type="button" class="acessos-fechar" aria-label="{e(t["fechar"])}">×</button></div>'
-        + "".join(blocos) +
-        '</section></div><script src="/assets/acessos.js" defer></script>'
-    )
+        saida.append(
+            f'<section id="acessos-{i}-{code}" class="acessos-painel" hidden aria-label="{e(t["acesso"])}: {e(nome)}">'
+            f'<div class="acessos-cab"><strong>{e(t["acesso"])}: {e(nome)}</strong>'
+            f'<button type="button" class="acessos-fechar" aria-label="{e(t["fechar"])}">×</button></div>'
+            + "".join(corpo) + '</section>')
+    saida.append('<script src="/assets/acessos.js" defer></script>')
+    return "".join(saida)
 
 
 def pagina(code):
@@ -356,7 +369,7 @@ def pagina(code):
     cv = PESSOA["cv_en"] if code == "en" else PESSOA["cv_pt"]
     cards = []
     for emoji, nome, desc, tec, ligacoes, no_ar in projetos:
-        botoes = " ".join(link(u, rot, "botao pequeno") for rot, u in ligacoes)
+        botoes = " ".join(botao_ou_link(code, u, rot) for rot, u in ligacoes)
         selo = f'<span class="selo">{e(t["no_ar"])}</span>' if no_ar else ""
         cards.append(
             f'<article class="card"><div class="card-topo"><span class="emoji" aria-hidden="true">{emoji}</span>{selo}</div>'
@@ -420,7 +433,7 @@ def pagina(code):
 </section>
 </main>
 <footer class="rodape"><p>© 2026 {e(PESSOA['nome'])} · {e(t['rodape'])}</p></footer>
-{acessos_demo(code)}
+{popups_demo(code)}
 <script src="/assets/menu.js" defer></script>
 <script src="/assets/accessability-widget.js" defer></script>
 </body>
