@@ -318,6 +318,37 @@ ALT_BANNER = {
 }
 
 
+def acessos_demo(code):
+    """Botão e painel no canto com usuário e senha de demonstração, para copiar e colar no login da demonstração."""
+    from demo_acessos import DEMO_ACESSOS
+    if not DEMO_ACESSOS:
+        return ""
+    lang = "pt" if code == "pt" else "en"
+    t = {
+        "pt": {"titulo": "Acessos de demonstração", "abrir": "Abrir a demonstração", "copiar": "Copiar", "feito": "Copiado", "fechar": "Fechar", "usuario": "Usuário", "senha": "Senha"},
+        "en": {"titulo": "Demo logins", "abrir": "Open the demo", "copiar": "Copy", "feito": "Copied", "fechar": "Close", "usuario": "User", "senha": "Password"},
+    }[lang]
+    blocos = []
+    for d in DEMO_ACESSOS:
+        blocos.append(f'<h3 class="acessos-projeto">{e(d["projeto"][lang])}</h3>')
+        blocos.append(f'<a class="acessos-ir" href="{e(d["link"])}" target="_blank" rel="noopener">{e(t["abrir"])} ↗</a>')
+        for pn in d["paineis"]:
+            blocos.append(f'<p class="acessos-painel-nome">{e(pn["nome"][lang])}</p>')
+            for rotulo, valor in ((t["usuario"], pn["usuario"]), (t["senha"], pn["senha"])):
+                blocos.append(
+                    f'<div class="acessos-campo"><input readonly aria-label="{e(rotulo)}" value="{e(valor)}">'
+                    f'<button type="button" class="acessos-copiar" data-rotulo="{e(t["copiar"])}" data-feito="{e(t["feito"])}" '
+                    f'data-copiar="{e(valor)}">{e(t["copiar"])}</button></div>')
+    return (
+        '<link rel="stylesheet" href="/assets/acessos.css">'
+        f'<div class="acessos" id="acessos"><button type="button" class="acessos-abrir" aria-expanded="false" aria-controls="acessos-painel">🔑 {e(t["titulo"])}</button>'
+        f'<section id="acessos-painel" class="acessos-painel" hidden aria-label="{e(t["titulo"])}">'
+        f'<div class="acessos-cab"><strong>{e(t["titulo"])}</strong><button type="button" class="acessos-fechar" aria-label="{e(t["fechar"])}">×</button></div>'
+        + "".join(blocos) +
+        '</section></div><script src="/assets/acessos.js" defer></script>'
+    )
+
+
 def pagina(code):
     t, projetos, exps, comps = dados_do_idioma(code)
     dir_attr = ' dir="rtl"' if code in RTL else ""
@@ -389,6 +420,7 @@ def pagina(code):
 </section>
 </main>
 <footer class="rodape"><p>© 2026 {e(PESSOA['nome'])} · {e(t['rodape'])}</p></footer>
+{acessos_demo(code)}
 <script src="/assets/menu.js" defer></script>
 <script src="/assets/accessability-widget.js" defer></script>
 </body>
