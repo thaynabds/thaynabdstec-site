@@ -53,7 +53,15 @@ def dados_do_idioma(code):
     return t, projetos + cards_extra(code), exps, COMPETENCIAS_TRAD[code]
 
 
+ESQUEMA = re.compile(r"^\s*([a-z][a-z0-9+.-]*):", re.I)
+ESQUEMAS_OK = {"http", "https", "mailto", "tel"}
+
+
 def link(url, rotulo, classe=""):
+    # Só http(s), mailto, tel e caminhos do próprio site: "javascript:" e "data:" nunca viram href.
+    esquema = ESQUEMA.match(url)
+    if esquema and esquema.group(1).lower() not in ESQUEMAS_OK:
+        raise ValueError(f"link recusado: {url!r}")
     externo = url.startswith("http")
     alvo = ' target="_blank" rel="noopener noreferrer"' if externo else ""
     cls = f' class="{classe}"' if classe else ""
@@ -318,8 +326,17 @@ ALT_BANNER = {
 }
 
 
+def _demo_acessos():
+    """Logins de teste das demonstrações ficam num arquivo local fora do repositório; sem ele, não há pop-up."""
+    try:
+        from demo_acessos import DEMO_ACESSOS
+    except ModuleNotFoundError:
+        return []
+    return DEMO_ACESSOS
+
+
 def _acessos_idx():
-    from demo_acessos import DEMO_ACESSOS
+    DEMO_ACESSOS = _demo_acessos()
     return {d["link"]: (i, d) for i, d in enumerate(DEMO_ACESSOS)}
 
 
@@ -334,7 +351,7 @@ def botao_ou_link(code, url, rotulo):
 
 def popups_demo(code):
     """Um pop-up por demonstração com login: fica escondido e só aparece quando a pessoa clica nela no card."""
-    from demo_acessos import DEMO_ACESSOS
+    DEMO_ACESSOS = _demo_acessos()
     if not DEMO_ACESSOS:
         return ""
     lang = "pt" if code == "pt" else "en"
