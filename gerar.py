@@ -146,14 +146,15 @@ def cards_extra(code):
     """Cards dos projetos sem deploy público; o link leva à página própria em thaynabdstec.com."""
     lang = "pt" if code == "pt" else "en"
     if code == "pt":
-        rot_pag, rot_cod = "Página do projeto", "Código"
+        rot_demo, rot_cod = "Demonstração", "Código"
     else:
-        rot_pag, rot_cod = "Project page", "Code"
+        rot_demo, rot_cod = "Demo", "Code"
     out = []
     for p in PROJETOS_EXTRA:
         if not p.get("card", True):
             continue
-        ligacoes = [(rot_pag, _caminho_projeto(code, p["slug"])), (rot_cod, p["codigo"])]
+        # Sem página própria: o card leva à demonstração ao vivo (se existir) e ao código.
+        ligacoes = ([(rot_demo, p["demo"]["url"])] if p.get("demo", {}).get("url", "").startswith("/") else []) + [(rot_cod, p["codigo"])]
         out.append((p["emoji"], p["nome"][lang], p["desc"][lang], p["tec"], ligacoes, False))
     return out
 
@@ -408,11 +409,6 @@ def main():
     shutil.copytree(RAIZ / "assets", SAIDA / "assets")
     for code in ORDEM:
         gravar(code)
-    for code in ORDEM:
-        for p in PROJETOS_EXTRA:
-            d = SAIDA / _prefixo(code) / p["slug"]
-            d.mkdir(parents=True, exist_ok=True)
-            (d / "index.html").write_text(projeto_pagina(code, p), encoding="utf-8")
     # Demonstração só com deploy real do sistema, usando o front-end do próprio repositório
     # (pedido de 02/12/2026). As telas feitas à parte em demos/ e a clientes-demo não são mais publicadas.
     (SAIDA / "404.html").write_text(
@@ -422,8 +418,6 @@ def main():
         '<p><a class="botao" href="/">thaynabdstec.com</a></p></div></section></main></body></html>\n', encoding="utf-8")
     (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMINIO}/sitemap.xml\n", encoding="utf-8")
     urls = "".join(f"<url><loc>{DOMINIO}/{pasta(c)}</loc></url>" for c in ORDEM)
-    urls += "".join(f"<url><loc>{DOMINIO}{_caminho_projeto(c, p['slug'])}</loc></url>"
-                    for c in ORDEM for p in PROJETOS_EXTRA)
     (SAIDA / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n",
         encoding="utf-8")
