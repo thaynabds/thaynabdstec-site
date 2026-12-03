@@ -1,5 +1,7 @@
 # thaynabdstec.com — portfólio de Thayná Batista da Silva
 
+<!-- testes -->[![Testes](https://img.shields.io/badge/testes-11%20automatizados-2e7d32)](.github/workflows/testes.yml)<!-- /testes -->
+
 Código do site **https://thaynabdstec.com**: portfólio estático em 10 idiomas, gerado em Python.
 
 > **Licença fechada.** Todos os direitos reservados. O código está aqui só para consulta; não é permitido usar, copiar ou criar derivados sem autorização por escrito. Veja [LICENSE](LICENSE).
@@ -21,6 +23,14 @@ node verificar.mjs portfolioLocal && node verificar-demos.mjs site && node verif
 ```
 
 Saída esperada: `PORTFOLIO_LOCAL_OK`, `SEM_DEMOS_INVENTADAS` e `GITHUB_IGUAL 7`.
+
+Testes automatizados do gerador (também rodam no CI a cada push):
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Saída esperada: `OK` no fim.
 
 ---
 

@@ -14,4 +14,7 @@
 !/verificar.mjs
 !/verificar-demos.mjs
 !/assets/
+!/tests/
+!/scripts/
+!/.github/
 __pycache__/
