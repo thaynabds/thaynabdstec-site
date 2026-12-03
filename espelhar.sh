@@ -18,6 +18,11 @@ espelhar() { # repo  pasta-de-origem  caminho-no-site
 }
 
 espelhar CongoGreyParrot site ProjectCongoGreyParrot
+# O contador de testes (testes.json) é gerado pelo GitHub Actions e não fica no Git: copia do GitHub Pages.
+for f in testes.json testes-badge.json; do
+  curl -fsS --max-time 30 --proto =https "https://thaynabds.github.io/CongoGreyParrot/$f" -o "site/ProjectCongoGreyParrot/$f" \
+    || echo "aviso: $f do Congo não baixado; a página mostra o aviso no lugar dos números"
+done
 espelhar accessability-widget . AccessAbilityWidget
 espelhar AeroclubAsasAbertas . AeroclubeAsasAbertas
 espelhar Construa-seu-Assistente-Virtual-com-Intelig-ncia-Artificial . FIN
