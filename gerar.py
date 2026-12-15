@@ -362,7 +362,8 @@ def popups_demo(code):
     saida = ['<link rel="stylesheet" href="/assets/acessos.css">']
     for i, d in enumerate(DEMO_ACESSOS):
         nome = d["projeto"][lang]
-        corpo = [f'<a class="acessos-ir" href="{e(d["link"])}" target="_blank" rel="noopener">{e(t["abrir"])} ↗</a>']
+        # "abrir" é o endereço do app onde as contas foram testadas (padrão: o próprio link do card).
+        corpo = [f'<a class="acessos-ir" href="{e(d.get("abrir", d["link"]))}" target="_blank" rel="noopener">{e(t["abrir"])} ↗</a>']
         for pn in d["paineis"]:
             corpo.append(f'<p class="acessos-painel-nome">{e(pn["nome"][lang])}</p>')
             for rotulo, valor in ((t["usuario"], pn["usuario"]), (t["senha"], pn["senha"])):
