@@ -366,6 +366,9 @@ def popups_demo(code):
         corpo = [f'<a class="acessos-ir" href="{e(d.get("abrir", d["link"]))}" target="_blank" rel="noopener">{e(t["abrir"])} ↗</a>']
         for pn in d["paineis"]:
             corpo.append(f'<p class="acessos-painel-nome">{e(pn["nome"][lang])}</p>')
+            if pn.get("abrir"):
+                # Painel com endereço próprio (ex.: /admin/ do MedCall, conforme o README do GitHub).
+                corpo.append(f'<a class="acessos-ir" href="{e(pn["abrir"])}" target="_blank" rel="noopener">{e(t["abrir"])} ↗</a>')
             for rotulo, valor in ((t["usuario"], pn["usuario"]), (t["senha"], pn["senha"])):
                 corpo.append(
                     f'<div class="acessos-campo"><input readonly aria-label="{e(rotulo)}" value="{e(valor)}">'
