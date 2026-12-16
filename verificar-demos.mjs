@@ -20,13 +20,14 @@ const NO_GITHUB = {
   "clientes-demo": "design-patterns-java-spring-github",
 };
 // Deploys reais e a página do projeto que deve apontar para cada um.
+// Decisão da dona (15/12/2026): a API de Orçamento usa a demo /orcamento-demo/, sem link para o Render.
+// Páginas por projeto saíram do site (b880e2b); o que hoje linka os deploys é o index.html.
 const REAIS = [
   ["/FIN/", "index.html"],
   ["/ProjectCongoGreyParrot/", "index.html"],
-  ["/gerenciador-tarefas-demo/", "gerenciador-tarefas/index.html"],
-  ["/medcall-demo/", "medcall/index.html"],
-  ["https://api-inteligente-com-reconhecimento-de.onrender.com", "api-orcamento/index.html"],
-  ["/contabanco-demo/", "contabanco/index.html"],
+  ["/gerenciador-tarefas-demo/", "index.html"],
+  ["https://medcall.grupotp.polyclub.com.br/", "index.html"],
+  ["/contabanco-demo/", "index.html"],
   ["/PlannerComercial/", "index.html"],
   ["/AccessAbilityWidget/demo/", "index.html"],
 ];
