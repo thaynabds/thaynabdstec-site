@@ -150,4 +150,15 @@ PROJETOS_EXTRA = [
         "demo": {"pt": "Abrir demonstração ao vivo", "en": "Open the live demo", "url": "/gerenciador-tarefas-demo/"},
         "codigo": "https://github.com/thaynabds/DESAFIO-TECNICO-PROTAGONIZE-TECH",
     },
+    {
+        "slug": "biblioteca-sabado", "emoji": "📚",
+        "nome": {"pt": "Biblioteca Sábado — API REST e painel com login", "en": "Biblioteca Sábado — REST API and web panel with login"},
+        "desc": {
+            "pt": "Sistema de biblioteca com API REST e painel web: categorias e livros, login com perfis de administrador e visitante e 38 testes automatizados. Projeto do módulo J3 Spring da Fuctura Tecnologia.",
+            "en": "Library system with a REST API and a web panel: categories and books, login with administrator and visitor profiles and 38 automated tests. Project from the J3 Spring module at Fuctura Tecnologia.",
+        },
+        "tec": "Java 21 · Spring Boot 4 · Spring Security · Thymeleaf · JPA · H2",
+        "demo": {"pt": "Abrir a demonstração ao vivo", "en": "Open the live demo", "url": "/biblioteca/"},
+        "codigo": "https://github.com/thaynabds/Fuctura-J3-Spring-2026.2",
+    },
 ]
